@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zach’s Gym & Fitness Hub (Scratch Page)</title>
+  <link rel="stylesheet" href="css/scratch-style.css" />
+</head>
+<body>
+  <!-- Simple top nav (plain HTML) -->
+  <header class="top-bar">
+    <div class="wrapper nav-wrapper">
+      <div class="logo">ZachFit</div>
+      <nav>
+        <a href="index.html">Professional Site</a>
+        <a href="#workout-tips">Workout Tips</a> <!-- on-page anchor link -->
+        <a href="#tableau">Tableau Viz</a>
+        <a href="webapp.html">Workout Generator App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <!-- Hero section (div #1) -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Gym &amp; Fitness Scratch Page</h1>
+        <p>
+          This page was built completely from scratch using raw HTML and CSS.
+          It pulls together some of my favorite ideas about training, plus a
+          YouTube workout video, an interactive Tableau dashboard, and a custom
+          workout generator app.
+        </p>
+        <a href="#workout-tips" class="btn">Jump to Workout Tips</a>
+      </div>
+      <div class="hero-image">
+        <!-- Image NOT from Bootstrap theme -->
+        <img
+          src="https://via.placeholder.com/800x500?text=Gym+Training"
+          alt="Stylized gym training image"
+        />
+      </div>
+    </section>
+
+    <!-- Workout structure with nested list (div #2) -->
+    <section id="workout-tips" class="card">
+      <h2>Simple 3-Day Split</h2>
+      <p>
+        Here is an example weekly plan. Notice how each day includes a nested
+        list of exercises.
+      </p>
+
+      <!-- Ordered list containing unordered lists -->
+      <ol class="plan-list">
+        <li>
+          Push Day (Chest, Shoulders, Triceps)
+          <ul>
+            <li>Bench Press – 3×8–10</li>
+            <li>Overhead Dumbbell Press – 3×10–12</li>
+            <li>Incline Dumbbell Press – 3×10</li>
+            <li>Triceps Rope Pushdown – 3×12–15</li>
+          </ul>
+        </li>
+        <li>
+          Pull Day (Back, Biceps)
+          <ul>
+            <li>Lat Pulldown – 3×8–10</li>
+            <li>Seated Row – 3×10–12</li>
+            <li>Face Pull – 3×12–15</li>
+            <li>EZ Bar Curl – 3×10–12</li>
+          </ul>
+        </li>
+        <li>
+          Legs &amp; Core
+          <ul>
+            <li>Back Squat or Leg Press – 3×8–10</li>
+            <li>Romanian Deadlift – 3×10–12</li>
+            <li>Walking Lunges – 3×12 steps each leg</li>
+            <li>Plank – 3 sets of 30–45 seconds</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- YouTube embed (div #3) -->
+    <section class="card">
+      <h2>Beginner Full-Body Gym Workout (Video)</h2>
+      <p>
+        If you are new to lifting, this YouTube video walks through a basic
+        full-body routine with clear form cues.
+      </p>
+      <div class="video-wrapper">
+        <!-- Embedded YouTube video -->
+        <iframe
+          src="https://www.youtube.com/embed/ySwgYYgRZvE"
+          title="Beginner Full Body Gym Workout"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- Tableau embed -->
+    <section id="tableau" class="card">
+      <h2>Interactive Fitness Dashboard (Tableau)</h2>
+      <p>
+        Below is an embedded Tableau Public dashboard showing fitness and
+        activity data. You can hover, filter, and explore the visualization.
+      </p>
+
+      <!-- Tableau Public embed (fully interactive) -->
+      <div class="tableau-container">
+        <div class="tableauPlaceholder" id="fitnessViz" style="position: relative">
+          <noscript>
+            <a href="#">
+              <img
+                alt="Fitness dashboard"
+                src="https://public.tableau.com/static/images/Fi/FitBit_16532927278840/FitnessStatistics/1.png"
+                style="border:none;"
+              />
+            </a>
+          </noscript>
+          <object class="tableauViz" style="display:none;">
+            <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+            <param name="embed_code_version" value="3" />
+            <param name="site_root" value="" />
+            <param name="name" value="FitBit_16532927278840/FitnessStatistics" />
+            <param name="tabs" value="no" />
+            <param name="toolbar" value="yes" />
+            <param name="static_image" value="https://public.tableau.com/static/images/Fi/FitBit_16532927278840/FitnessStatistics/1.png" />
+            <param name="animate_transition" value="yes" />
+            <param name="display_static_image" value="yes" />
+            <param name="display_spinner" value="yes" />
+            <param name="display_overlay" value="yes" />
+            <param name="display_count" value="yes" />
+            <param name="language" value="en-US" />
+          </object>
+        </div>
+      </div>
+    </section>
+
+    <!-- App link summary -->
+    <section class="card">
+      <h2>Try the Workout Generator</h2>
+      <p>
+        Ready for a quick suggestion? Use the small web app built with AI to
+        generate a muscle-group focused workout.
+      </p>
+      <a href="webapp.html" class="btn">Open Workout Generator App</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrapper">
+      <p class="small">
+        Scratch page created by Zach Hale as part of a web development project.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Tableau JS -->
+  <script type="text/javascript">
+    var divElement = document.getElementById("fitnessViz");
+    var vizElement = divElement.getElementsByTagName("object")[0];
+    vizElement.style.width = "100%";
+    vizElement.style.height = divElement.offsetWidth * 0.6 + "px";
+    var scriptElement = document.createElement("script");
+    scriptElement.src = "https://public.tableau.com/javascripts/api/viz_v1.js";
+    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+  </script>
+</body>
+</html>

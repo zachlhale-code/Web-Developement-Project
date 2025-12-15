@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workout Generator App | Zach Hale</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #f0f6ff, #e3ecff);
+      color: #1b1f2a;
+    }
+    .top-bar {
+      background: #0d47a1;
+      color: #fff;
+      padding: 14px 0;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 14px;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+    .nav a:hover { text-decoration: underline; }
+
+    header.hero {
+      padding: 34px 0 10px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 2.1rem;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 720px;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: start;
+      padding: 22px 0 40px;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 12px 22px rgba(0,0,0,0.10);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin: 14px 0 8px;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cfd7ea;
+      outline: none;
+      font-size: 1rem;
+      background: #fff;
+    }
+    select:focus, input[type="number"]:focus {
+      border-color: #1565c0;
+      box-shadow: 0 0 0 3px rgba(21,101,192,0.15);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 520px) {
+      .row { grid-template-columns: 1fr; }
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .primary {
+      background: #1565c0;
+      color: #fff;
+    }
+    .primary:hover { background: #0d47a1; }
+    .ghost {
+      background: #eef4ff;
+      color: #0d47a1;
+    }
+    .ghost:hover { background: #e3ecff; }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: #0d47a1;
+      margin-bottom: 10px;
+    }
+
+    .workout {
+      padding: 0;
+      margin: 12px 0 0;
+      list-style: none;
+    }
+    .workout li {
+      padding: 12px 12px;
+      border: 1px solid #e7ecf7;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+    .workout li strong { display: block; margin-bottom: 4px; }
+    .muted { opacity: 0.85; line-height: 1.45; }
+
+    .note {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-top: 14px;
+      line-height: 1.45;
+    }
+
+    footer {
+      padding: 18px 0 26px;
+      text-align: center;
+      color: #fff;
+      background: #0d47a1;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="wrap nav">
+      <div class="brand">ZachFit</div>
+      <div>
+        <a href="index.html">Professional Site</a>
+        <a href="scratch.html">Scratch Page</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1>Muscle Group Workout Generator</h1>
+      <p class="muted">
+        Select a muscle group, your experience level, and how much time you have.
+        Then generate a simple, structured workout. (Built in collaboration with AI, then customized for style and logic.)
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <!-- Controls -->
+      <section class="card">
+        <div class="pill">Inputs</div>
+        <h2>Build your workout</h2>
+
+        <label for="muscle">Muscle group</label>
+        <select id="muscle">
+          <option value="chest">Chest</option>
+          <option value="back">Back</option>
+          <option value="legs">Legs</option>
+          <option value="shoulders">Shoulders</option>
+          <option value="arms">Arms</option>
+          <option value="core">Core</option>
+          <option value="full">Full Body</option>
+        </select>
+
+        <div class="row">
+          <div>
+            <label for="level">Experience level</label>
+            <select id="level">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+          <div>
+            <label for="minutes">Time available (minutes)</label>
+            <input id="minutes" type="number" min="10" max="120" value="45" />
+          </div>
+        </div>
+
+        <label for="equipment">Equipment</label>
+        <select id="equipment">
+          <option value="gym">Full gym</option>
+          <option value="dumbbells">Dumbbells only</option>
+          <option value="bodyweight">Bodyweight only</option>
+        </select>
+
+        <div class="btns">
+          <button class="primary" id="generateBtn">Generate workout</button>
+          <button class="ghost" id="shuffleBtn">Shuffle exercises</button>
+          <button class="ghost" id="copyBtn">Copy to clipboard</button>
+        </div>
+
+        <p class="note">
+          Tip: If you choose a shorter time, the generator automatically trims accessories first.
+        </p>
+      </section>
+
+      <!-- Output -->
+      <section class="card">
+        <div class="pill">Output</div>
+        <h2>Your workout</h2>
+        <p id="summary" class="muted" style="margin-top:0;">
+          Click <strong>Generate workout</strong> to see your plan here.
+        </p>
+
+        <ul id="workoutList" class="workout"></ul>
+
+        <p class="note" id="disclaimer">
+          General fitness info only — adjust for your goals and any injuries.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Web app created by Zach Hale • Web Development Final Project
+  </footer>
+
+  <script>
+    const templates = {
+      chest: {
+        gym: [
+          { name: "Barbell Bench Press", notes: "4 sets • 6–10 reps • 2 min rest" },
+          { name: "Incline Dumbbell Press", notes: "3 sets • 8–12 reps • 90 sec rest" },
+          { name: "Cable Fly", notes: "3 sets • 12–15 reps • 60 sec rest" },
+          { name: "Push-ups (finisher)", notes: "2 sets • AMRAP • controlled tempo" }
+        ],
+        dumbbells: [
+          { name: "Dumbbell Bench Press", notes: "4 sets • 8–12 reps" },
+          { name: "Incline Dumbbell Press", notes: "3 sets • 8–12 reps" },
+          { name: "Dumbbell Fly", notes: "3 sets • 12–15 reps" },
+          { name: "Push-ups (finisher)", notes: "2 sets • AMRAP" }
+        ],
+        bodyweight: [
+          { name: "Push-ups", notes: "4 sets • AMRAP (leave 1–2 reps in reserve)" },
+          { name: "Decline Push-ups", notes: "3 sets • 8–15 reps" },
+          { name: "Diamond Push-ups", notes: "3 sets • 6–12 reps" },
+          { name: "Plank-to-Push-up", notes: "2 sets • 8–12 reps" }
+        ]
+      },
+
+      back: {
+        gym: [
+          { name: "Lat Pulldown", notes: "4 sets • 8–12 reps • 90 sec rest" },
+          { name: "Seated Cable Row", notes: "3 sets • 8–12 reps" },
+          { name: "Chest-Supported Row", notes: "3 sets • 10–12 reps" },
+          { name: "Face Pull", notes: "3 sets • 12–15 reps" }
+        ],
+        dumbbells: [
+          { name: "One-Arm Dumbbell Row", notes: "4 sets • 8–12 reps/side" },
+          { name: "Dumbbell Romanian Deadlift", notes: "3 sets • 8–12 reps" },
+          { name: "Rear Delt Fly", notes: "3 sets • 12–15 reps" },
+          { name: "Suitcase Carry", notes: "2 rounds • 30–45 sec/side" }
+        ],
+        bodyweight: [
+          { name: "Inverted Row (table/TRX)", notes: "4 sets • AMRAP" },
+          { name: "Towel Row (door-safe anchor)", notes: "3 sets • 10–15 reps" },
+          { name: "Prone Y-T-W", notes: "3 rounds • 8–12 each" },
+          { name: "Superman Hold", notes: "3 sets • 20–40 sec" }
+        ]
+      },
+
+      legs: {
+        gym: [
+          { name: "Back Squat or Leg Press", notes: "4 sets • 6–10 reps • 2 min rest" },
+          { name: "Romanian Deadlift", notes: "3 sets • 8–12 reps" },
+          { name: "Walking Lunges", notes: "3 sets • 10–12/leg" },
+          { name: "Calf Raises", notes: "3 sets • 12–20 reps" }
+        ],
+        dumbbells: [
+          { name: "Goblet Squat", notes: "4 sets • 8–12 reps" },
+          { name: "Dumbbell Romanian Deadlift", notes: "3 sets • 8–12 reps" },
+          { name: "Split Squat", notes: "3 sets • 8–12/leg" },
+          { name: "Standing Calf Raises", notes: "3 sets • 15–25 reps" }
+        ],
+        bodyweight: [
+          { name: "Bodyweight Squats", notes: "4 sets • 15–25 reps" },
+          { name: "Reverse Lunges", notes: "3 sets • 10–15/leg" },
+          { name: "Glute Bridge", notes: "3 sets • 12–20 reps" },
+          { name: "Wall Sit", notes: "3 sets • 30–60 sec" }
+        ]
+      },
+
+      shoulders: {
+        gym: [
+          { name: "Overhead Press", notes: "4 sets • 6–10 reps" },
+          { name: "Dumbbell Lateral Raise", notes: "3 sets • 12–15 reps" },
+          { name: "Rear Delt Cable Fly", notes: "3 sets • 12–15 reps" },
+          { name: "Shrugs", notes: "3 sets • 10–15 reps" }
+        ],
+        dumbbells: [
+          { name: "Dumbbell Shoulder Press", notes: "4 sets • 8–12 reps" },
+          { name: "Lateral Raise", notes: "3 sets • 12–20 reps" },
+          { name: "Rear Delt Fly", notes: "3 sets • 12–20 reps" },
+          { name: "Front Raise", notes: "2 sets • 10–15 reps" }
+        ],
+        bodyweight: [
+          { name: "Pike Push-ups", notes: "4 sets • 6–12 reps" },
+          { name: "Incline Pike Push-ups", notes: "3 sets • 8–15 reps" },
+          { name: "Handstand Hold (wall)", notes: "3 sets • 20–40 sec" },
+          { name: "Scapular Push-ups", notes: "3 sets • 10–15 reps" }
+        ]
+      },
+
+      arms: {
+        gym: [
+          { name: "Cable Triceps Pressdown", notes: "3 sets • 10–15 reps" },
+          { name: "Dumbbell Hammer Curl", notes: "3 sets • 10–12 reps" },
+          { name: "Overhead Triceps Extension", notes: "3 sets • 10–15 reps" },
+          { name: "EZ-Bar Curl", notes: "3 sets • 8–12 reps" }
+        ],
+        dumbbells: [
+          { name: "Dumbbell Curl", notes: "3 sets • 10–12 reps" },
+          { name: "Hammer Curl", notes: "3 sets • 10–12 reps" },
+          { name: "Overhead Triceps Extension", notes: "3 sets • 10–15 reps" },
+          { name: "Triceps Kickback", notes: "3 sets • 12–15 reps" }
+        ],
+        bodyweight: [
+          { name: "Close-Grip Push-ups", notes: "4 sets • AMRAP" },
+          { name: "Bench/Chair Dips", notes: "3 sets • 8–15 reps" },
+          { name: "Towel Curls (isometric)", notes: "3 sets • 20–30 sec holds" },
+          { name: "Plank Shoulder Taps", notes: "3 sets • 20–40 taps" }
+        ]
+      },
+
+      core: {
+        gym: [
+          { name: "Cable Crunch", notes: "3 sets • 10–15 reps" },
+          { name: "Hanging Knee Raise", notes: "3 sets • 8–12 reps" },
+          { name: "Pallof Press", notes: "3 sets • 10–12/side" },
+          { name: "Back Extension", notes: "2–3 sets • 10–15 reps" }
+        ],
+        dumbbells: [
+          { name: "Weighted Crunch", notes: "3 sets • 12–20 reps" },
+          { name: "Russian Twist", notes: "3 sets • 16–24 total" },
+          { name: "Suitcase Carry", notes: "2–3 rounds • 30–45 sec/side" },
+          { name: "Dead Bug", notes: "3 sets • 8–12/side" }
+        ],
+        bodyweight: [
+          { name: "Plank", notes: "3 sets • 30–60 sec" },
+          { name: "Dead Bug", notes: "3 sets • 8–12/side" },
+          { name: "Mountain Climbers", notes: "3 sets • 30–45 sec" },
+          { name: "Side Plank", notes: "3 sets • 20–45 sec/side" }
+        ]
+      },
+
+      full: {
+        gym: [
+          { name: "Squat or Leg Press", notes: "3 sets • 6–10 reps" },
+          { name: "Bench Press or DB Press", notes: "3 sets • 8–12 reps" },
+          { name: "Lat Pulldown or Row", notes: "3 sets • 8–12 reps" },
+          { name: "Farmer Carry (finisher)", notes: "2 rounds • 30–45 sec" }
+        ],
+        dumbbells: [
+          { name: "Goblet Squat", notes: "3 sets • 8–12 reps" },
+          { name: "Dumbbell Press", notes: "3 sets • 8–12 reps" },
+          { name: "One-Arm Row", notes: "3 sets • 8–12/side" },
+          { name: "Plank (finisher)", notes: "2–3 sets • 30–60 sec" }
+        ],
+        bodyweight: [
+          { name: "Squats", notes: "3 sets • 15–25 reps" },
+          { name: "Push-ups", notes: "3 sets • AMRAP" },
+          { name: "Reverse Lunges", notes: "3 sets • 10–15/leg" },
+          { name: "Plank", notes: "3 sets • 30–60 sec" }
+        ]
+      }
+    };
+
+    const muscleEl = document.getElementById("muscle");
+    const levelEl = document.getElementById("level");
+    const minutesEl = document.getElementById("minutes");
+    const equipmentEl = document.getElementById("equipment");
+    const workoutList = document.getElementById("workoutList");
+    const summary = document.getElementById("summary");
+
+    const generateBtn = document.getElementById("generateBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function levelAdjustments(level) {
+      if (level === "beginner") return { sets: "3 sets", reps: "8–12 reps", rest: "60–90 sec" };
+      if (level === "intermediate") return { sets: "3–4 sets", reps: "6–12 reps", rest: "90 sec" };
+      return { sets: "4 sets", reps: "5–10 reps", rest: "90–120 sec" };
+    }
+
+    function trimForTime(items, minutes) {
+      // < 30 minutes: keep first 3
+      // 30–45: keep all
+      // > 45: keep all (you can add more in the future)
+      if (minutes < 30) return items.slice(0, 3);
+      return items;
+    }
+
+    function renderWorkout(items, adj) {
+      workoutList.innerHTML = "";
+      items.forEach((ex) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <strong>${ex.name}</strong>
+          <div class="muted">${adj.sets} • ${adj.reps} • Rest: ${adj.rest}</div>
+          <div class="muted" style="margin-top:6px;">${ex.notes}</div>
+        `;
+        workoutList.appendChild(li);
+      });
+    }
+
+    function buildSummary(muscle, level, minutes, equipment) {
+      const muscleLabel = muscleEl.options[muscleEl.selectedIndex].text;
+      const levelLabel = levelEl.options[levelEl.selectedIndex].text;
+      const equipLabel = equipmentEl.options[equipmentEl.selectedIndex].text;
+      return `${muscleLabel} • ${levelLabel} • ${minutes} minutes • ${equipLabel}`;
+    }
+
+    let currentWorkout = [];
+
+    function generate() {
+      const muscle = muscleEl.value;
+      const level = levelEl.value;
+      const minutes = Math.max(10, Math.min(120, Number(minutesEl.value || 45)));
+      minutesEl.value = minutes;
+
+      const equipment = equipmentEl.value;
+      const base = (templates[muscle] && templates[muscle][equipment]) ? templates[muscle][equipment] : [];
+
+      const adj = levelAdjustments(level);
+      currentWorkout = trimForTime([...base], minutes);
+
+      summary.innerHTML = `<strong>${buildSummary(muscle, level, minutes, equipment)}</strong>`;
+      renderWorkout(currentWorkout, adj);
+    }
+
+    function shuffleCurrent() {
+      if (!currentWorkout.length) return;
+      shuffleArray(currentWorkout);
+      const adj = levelAdjustments(levelEl.value);
+      renderWorkout(currentWorkout, adj);
+    }
+
+    async function copyToClipboard() {
+      if (!currentWorkout.length) return;
+
+      const adj = levelAdjustments(levelEl.value);
+      const lines = [];
+      lines.push(buildSummary(muscleEl.value, levelEl.value, minutesEl.value, equipmentEl.value));
+      lines.push("");
+      currentWorkout.forEach((ex, i) => {
+        lines.push(`${i + 1}. ${ex.name}`);
+        lines.push(`   ${adj.sets} • ${adj.reps} • Rest: ${adj.rest}`);
+        lines.push(`   ${ex.notes}`);
+        lines.push("");
+      });
+
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => (copyBtn.textContent = "Copy to clipboard"), 1200);
+      } catch (e) {
+        alert("Copy failed. Your browser may block clipboard access.");
+      }
+    }
+
+    generateBtn.addEventListener("click", generate);
+    shuffleBtn.addEventListener("click", shuffleCurrent);
+    copyBtn.addEventListener("click", copyToClipboard);
+
+    // Generate once on load so the page isn't empty
+    generate();
+  </script>
+</body>
+</html>

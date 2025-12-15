@@ -1,0 +1,91 @@
+:root {
+  --primary: #0d6efd;
+  --primary-dark: #0a58ca;
+  --bg-soft: #f5f7fb;
+  --text-main: #1f2933;
+  --text-muted: #6c757d;
+  --radius-lg: 0.75rem;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: var(--text-main);
+  padding-top: 72px; /* to clear fixed navbar */
+}
+
+/* HERO */
+
+.hero-section {
+  min-height: 70vh;
+  background: linear-gradient(135deg, #0d6efd 0%, #1b3a8a 45%, #0b172a 100%);
+  color: #fdfdfd;
+}
+
+.hero-section .lead {
+  max-width: 32rem;
+}
+
+.hero-card {
+  background-color: rgba(255, 255, 255, 0.96);
+  color: #111827;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+/* Sections */
+
+.section-title {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.about-list li + li {
+  margin-top: 0.35rem;
+}
+
+/* Resume cards */
+
+.resume-card {
+  background-color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  border: 1px solid #e0e7ff;
+  box-shadow: 0 0.125rem 0.35rem rgba(15, 23, 42, 0.04);
+}
+
+.resume-list {
+  padding-left: 1.2rem;
+}
+
+.resume-list li {
+  margin-bottom: 0.35rem;
+}
+
+/* Project cards */
+
+.project-card {
+  background-color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  border: 1px solid #e0e7ff;
+  box-shadow: 0 0.125rem 0.4rem rgba(15, 23, 42, 0.06);
+}
+
+.project-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+/* Footer */
+
+footer {
+  font-size: 0.85rem;
+}
+
+/* Small tweaks */
+
+#contact p,
+#projects p,
+#about p {
+  max-width: 60rem;
+}
